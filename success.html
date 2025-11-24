@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f4f4f4;
+    }
+    .success-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      max-width: 450px;
+      text-align: center;
+    }
+    .success-container h1 {
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+    .success-container p {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .success-container a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #0055ff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .success-container a:hover {
+      background: #0040c1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="success-container">
+  <h1>Payment Successful!</h1>
+  <p><strong>Item:</strong> <span id="itemName">-</span></p>
+  <p><strong>Amount Paid:</strong> ₦<span id="amountPaid">-</span></p>
+  <p><strong>Delivery Address:</strong> <span id="deliveryAddress">-</span></p>
+  <p><strong>Payment Reference:</strong> <span id="payRef">-</span></p>
+  <a href="dashboard.html">Back to Dashboard</a>
+</div>
+
+<script>
+  // Get URL parameter for Paystack reference
+  const urlParams = new URLSearchParams(window.location.search);
+  const ref = urlParams.get("ref") || "-";
+
+  // Get last order from sessionStorage
+  const itemName = sessionStorage.getItem("lastItem") || "N/A";
+  const amountPaid = sessionStorage.getItem("lastAmount") || "N/A";
+  const deliveryAddress = sessionStorage.getItem("lastAddress") || "N/A";
+
+  // Populate the success page
+  document.getElementById("itemName").textContent = itemName;
+  document.getElementById("amountPaid").textContent = amountPaid.toLocaleString();
+  document.getElementById("deliveryAddress").textContent = deliveryAddress;
+  document.getElementById("payRef").textContent = ref;
+
+  // Clear last order if needed
+  sessionStorage.removeItem("lastItem");
+  sessionStorage.removeItem("lastAmount");
+  sessionStorage.removeItem("lastAddress");
+</script>
+
+</body>
+</html>

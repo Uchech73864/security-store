@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>License Verification</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Submit License Verification</h2>
+
+    <input type="text" id="fullname" placeholder="Full Name">
+    <input type="text" id="address" placeholder="Residential Address">
+    <input type="file" id="licenseFile">
+    <input type="file" id="idCard">
+
+    <select id="itemChoice">
+        <option value="">Select Restricted Item</option>
+        <option>Pistol (License Required)</option>
+        <option>Shotgun (License Required)</option>
+    </select>
+
+    <button onclick="submitLicense()">Submit</button>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>Security Store</h2>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+</nav>
+
+<header class="hero">
+    <h1>Welcome to the Security Supply Store</h1>
+    <p>Purchase legal self-defense items or submit a license verification request.</p>
+</header>
+
+<section class="items">
+    <h2>Self-Defense Items</h2>
+
+    <div class="item-card">
+        <h3>ShortGun</h3>
+        <p>Portable protection device.</p>
+        <button onclick="buyItem('Pepper Spray', 3500)">Buy Now</button>
+    </div>
+
+    <div class="item-card">
+        <h3>Pistol</h3>
+        <p>Non-lethal self-defense tool.</p>
+        <button onclick="buyItem('Stun Gun', 8500)">Buy Now</button>
+    </div>
+
+    <div class="item-card">
+        <h3>Security Flashlight</h3>
+        <p>High-intensity tactical torch.</p>
+        <button onclick="buyItem('Flashlight', 5000)">Buy Now</button>
+    </div>
+</section>
+
+<section class="items">
+    <h2>Restricted Items</h2>
+    <p>You must verify your license first.</p>
+
+    <div class="item-card">
+        <h3>Request Licensed Firearm Purchase</h3>
+        <p>Submit your license and ID for verification.</p>
+        <a class="btn" href="license.html">Start Verification</a>
+    </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
